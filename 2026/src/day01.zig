@@ -24,7 +24,6 @@ pub fn part1(gpa: std.mem.Allocator, input: []const u8) !u64 {
             const tmp = x;
             x = two;
             two = tmp;
-
         }
         if (n > buf[three]) {
             const tmp = x;

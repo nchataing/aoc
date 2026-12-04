@@ -1,20 +1,20 @@
 const std = @import("std");
 
 pub fn cycle(letter: u8) ?u64 {
-    return switch(letter) {
+    return switch (letter) {
         'r' => 0,
         'o' => 1,
         'y' => 2,
         'g' => 3,
         'b' => 4,
         'v' => 5,
-        else => null
+        else => null,
     };
 }
 
 pub fn part1(gpa: std.mem.Allocator, input: []const u8) !u64 {
     _ = gpa;
-    var distance: u64  = 0;
+    var distance: u64 = 0;
     var current: u64 = 0; // sitting at red at the start
     for (input) |letter| {
         const next = cycle(letter) orelse return distance;
@@ -24,7 +24,6 @@ pub fn part1(gpa: std.mem.Allocator, input: []const u8) !u64 {
             distance += (6 + next - current) % 6;
             current = next;
         }
-
     }
     return distance;
 }
